@@ -1,0 +1,554 @@
+{
+  "nodes": [
+    {
+      "id": "nutrition",
+      "label": "最新の栄養学",
+      "short_label": "栄養学",
+      "x": 140,
+      "y": 110,
+      "baseline_load": 14
+    },
+    {
+      "id": "viscera",
+      "label": "内臓",
+      "short_label": "内臓",
+      "x": 385,
+      "y": 100,
+      "baseline_load": 14
+    },
+    {
+      "id": "neuroscience",
+      "label": "脳科学",
+      "short_label": "脳科学",
+      "x": 680,
+      "y": 110,
+      "baseline_load": 15
+    },
+    {
+      "id": "hormones",
+      "label": "ホルモン",
+      "short_label": "ホルモン",
+      "x": 545,
+      "y": 255,
+      "baseline_load": 14
+    },
+    {
+      "id": "disease",
+      "label": "病気",
+      "short_label": "病気",
+      "x": 270,
+      "y": 270,
+      "baseline_load": 12
+    },
+    {
+      "id": "regenerative",
+      "label": "再生医療",
+      "short_label": "再生医療",
+      "x": 125,
+      "y": 430,
+      "baseline_load": 10
+    },
+    {
+      "id": "skin",
+      "label": "皮膚",
+      "short_label": "皮膚",
+      "x": 360,
+      "y": 445,
+      "baseline_load": 13
+    },
+    {
+      "id": "skincare",
+      "label": "スキンケア",
+      "short_label": "スキンケア",
+      "x": 590,
+      "y": 445,
+      "baseline_load": 11
+    },
+    {
+      "id": "scalp",
+      "label": "頭皮ケア",
+      "short_label": "頭皮ケア",
+      "x": 765,
+      "y": 330,
+      "baseline_load": 12
+    }
+  ],
+  "axes": [
+    {
+      "id": "gut_brain_skin_hormone",
+      "label": "腸-脳-皮膚-ホルモン軸",
+      "description": "腸内細菌・短鎖脂肪酸・ストレス応答・性ホルモン/IGF-1が免疫と組織状態へ双方向に波及する横断経路"
+    },
+    {
+      "id": "chronic_inflammation",
+      "label": "慢性炎症",
+      "description": "LPS移行・内臓脂肪・老化細胞SASP・皮膚炎などが全身の微小炎症として相互に増幅する経路"
+    },
+    {
+      "id": "photoaging_oxidation_glycation",
+      "label": "光老化・酸化・糖化",
+      "description": "UVA/UVB・活性酸素・AGEs架橋が真皮マトリックスや血管・毛包の老化を加速させる経路"
+    },
+    {
+      "id": "circadian_sleep",
+      "label": "概日リズム・睡眠",
+      "description": "光刺激・食事時刻・コルチゾール/メラトニン・深睡眠が代謝・脳・皮膚修復を同調させる経路"
+    },
+    {
+      "id": "barrier_disruption_repair",
+      "label": "バリア破壊と修復",
+      "description": "腸管タイトジャンクション・皮膚角層ラメラ・頭皮バリアの損傷と、安全・根拠ある修復介入の経路"
+    }
+  ],
+  "edges": [
+    {
+      "id": "e01",
+      "source": "nutrition",
+      "target": "viscera",
+      "axis": "barrier_disruption_repair",
+      "label": "食物繊維・UPF→腸管バリア/脂肪肝",
+      "weight": 0.30,
+      "constraints": ["high_glycemic_upf", "sleep_deprivation"]
+    },
+    {
+      "id": "e02",
+      "source": "nutrition",
+      "target": "hormones",
+      "axis": "circadian_sleep",
+      "label": "食事時刻・糖負荷→末梢時計/IGF-1",
+      "weight": 0.28,
+      "constraints": ["high_glycemic_upf", "sleep_deprivation", "sedentary_low_daylight"]
+    },
+    {
+      "id": "e03",
+      "source": "nutrition",
+      "target": "neuroscience",
+      "axis": "gut_brain_skin_hormone",
+      "label": "報酬刺激・血糖変動→注意/気分",
+      "weight": 0.22,
+      "constraints": ["high_glycemic_upf"]
+    },
+    {
+      "id": "e04",
+      "source": "viscera",
+      "target": "disease",
+      "axis": "chronic_inflammation",
+      "label": "LPS・脂肪肝→慢性微小炎症",
+      "weight": 0.30,
+      "constraints": ["high_glycemic_upf", "chronic_stress", "sedentary_low_daylight"]
+    },
+    {
+      "id": "e05",
+      "source": "viscera",
+      "target": "skin",
+      "axis": "gut_brain_skin_hormone",
+      "label": "腸-皮膚軸→炎症/常在菌バランス",
+      "weight": 0.22,
+      "constraints": ["high_glycemic_upf", "chronic_stress"]
+    },
+    {
+      "id": "e06",
+      "source": "neuroscience",
+      "target": "hormones",
+      "axis": "circadian_sleep",
+      "label": "扁桃体/SCN→HPA軸・メラトニン",
+      "weight": 0.32,
+      "constraints": ["sleep_deprivation", "chronic_stress", "sedentary_low_daylight"]
+    },
+    {
+      "id": "e07",
+      "source": "neuroscience",
+      "target": "disease",
+      "axis": "circadian_sleep",
+      "label": "睡眠不足・ストレス→神経炎症リスク",
+      "weight": 0.24,
+      "constraints": ["sleep_deprivation", "chronic_stress"]
+    },
+    {
+      "id": "e08",
+      "source": "hormones",
+      "target": "viscera",
+      "axis": "chronic_inflammation",
+      "label": "高インスリン/コルチゾール→異所性脂肪",
+      "weight": 0.24,
+      "constraints": ["high_glycemic_upf", "sleep_deprivation", "chronic_stress"]
+    },
+    {
+      "id": "e09",
+      "source": "hormones",
+      "target": "skin",
+      "axis": "barrier_disruption_repair",
+      "label": "コルチゾール/IGF-1→脂質低下・皮脂",
+      "weight": 0.26,
+      "constraints": ["chronic_stress", "sleep_deprivation", "high_glycemic_upf"]
+    },
+    {
+      "id": "e10",
+      "source": "hormones",
+      "target": "scalp",
+      "axis": "gut_brain_skin_hormone",
+      "label": "DHT/HPA/甲状腺→毛周期短縮",
+      "weight": 0.28,
+      "constraints": ["chronic_stress", "sleep_deprivation", "high_glycemic_upf"]
+    },
+    {
+      "id": "e11",
+      "source": "disease",
+      "target": "regenerative",
+      "axis": "barrier_disruption_repair",
+      "label": "未承認誇大期待→標準治療遅延リスク",
+      "weight": 0.24,
+      "constraints": ["unapproved_myth_care"]
+    },
+    {
+      "id": "e12",
+      "source": "disease",
+      "target": "skin",
+      "axis": "chronic_inflammation",
+      "label": "慢性炎症/AGEs→真皮ECM変性",
+      "weight": 0.22,
+      "constraints": ["high_glycemic_upf", "chronic_stress", "uv_exposure"]
+    },
+    {
+      "id": "e13",
+      "source": "skin",
+      "target": "skincare",
+      "axis": "barrier_disruption_repair",
+      "label": "バリア揺らぎ→外用刺激感受性増",
+      "weight": 0.26,
+      "constraints": ["over_cleansing", "uv_exposure", "unapproved_myth_care"]
+    },
+    {
+      "id": "e14",
+      "source": "skincare",
+      "target": "skin",
+      "axis": "photoaging_oxidation_glycation",
+      "label": "誤ケア/無防御→TEWL・光老化",
+      "weight": 0.30,
+      "constraints": ["over_cleansing", "uv_exposure", "unapproved_myth_care"]
+    },
+    {
+      "id": "e15",
+      "source": "skincare",
+      "target": "regenerative",
+      "axis": "barrier_disruption_repair",
+      "label": "幹細胞/エクソソーム商法への依存",
+      "weight": 0.24,
+      "constraints": ["unapproved_myth_care"]
+    },
+    {
+      "id": "e16",
+      "source": "skin",
+      "target": "scalp",
+      "axis": "barrier_disruption_repair",
+      "label": "皮脂酸化・UV→頭皮炎症/常在菌乱れ",
+      "weight": 0.24,
+      "constraints": ["uv_exposure", "over_cleansing"]
+    },
+    {
+      "id": "e17",
+      "source": "regenerative",
+      "target": "disease",
+      "axis": "chronic_inflammation",
+      "label": "未承認投与リスク→有害事象・機会損失",
+      "weight": 0.26,
+      "constraints": ["unapproved_myth_care"]
+    },
+    {
+      "id": "e18",
+      "source": "scalp",
+      "target": "neuroscience",
+      "axis": "gut_brain_skin_hormone",
+      "label": "外見変化・痒み→心理ストレス増幅",
+      "weight": 0.16,
+      "constraints": ["chronic_stress", "over_cleansing", "unapproved_myth_care"]
+    },
+    {
+      "id": "e19",
+      "source": "nutrition",
+      "target": "skin",
+      "axis": "photoaging_oxidation_glycation",
+      "label": "血糖スパイク・外因性AGEs→黄ぐすみ",
+      "weight": 0.22,
+      "constraints": ["high_glycemic_upf"]
+    },
+    {
+      "id": "e20",
+      "source": "disease",
+      "target": "neuroscience",
+      "axis": "chronic_inflammation",
+      "label": "血管・代謝障害→認知予備能低下",
+      "weight": 0.22,
+      "constraints": ["sedentary_low_daylight", "high_glycemic_upf", "sleep_deprivation"]
+    }
+  ],
+  "constraints": [
+    {
+      "id": "sleep_deprivation",
+      "label": "慢性的な睡眠不足",
+      "short_desc": "6時間未満・不規則起床・就寝前高照度光",
+      "axis_tags": ["circadian_sleep", "chronic_inflammation"],
+      "domain_impacts": {
+        "neuroscience": 26,
+        "hormones": 24,
+        "viscera": 12,
+        "disease": 14,
+        "skin": 12,
+        "scalp": 10,
+        "nutrition": 8
+      },
+      "interventions": [
+        {
+          "id": "iv_sleep_anchor",
+          "title": "起床時刻の固定＋朝の自然光・夜間低照度設計",
+          "domain": "hormones",
+          "evidence_tier": "Tier A",
+          "base_priority": 94,
+          "summary": "平休日差を抑えた起床と朝の屋外光でCARとメラトニン位相を整え、就寝1〜2時間前から画面輝度と室温を調整する。",
+          "topic_id": "hor_01"
+        },
+        {
+          "id": "iv_sleep_hygiene",
+          "title": "深睡眠を守る就寝前ルーティンと飲酒・カフェイン調整",
+          "domain": "neuroscience",
+          "evidence_tier": "Tier A",
+          "base_priority": 88,
+          "summary": "成人の目安である7〜8時間前後の睡眠枠を最優先で確保し、改善しない眠気やいびきは睡眠外来で無呼吸評価を受ける。",
+          "topic_id": "neu_01"
+        }
+      ]
+    },
+    {
+      "id": "high_glycemic_upf",
+      "label": "高糖質・超加工食",
+      "short_desc": "加糖飲料・深夜食・低食物繊維・UPF中心",
+      "axis_tags": ["gut_brain_skin_hormone", "photoaging_oxidation_glycation", "chronic_inflammation"],
+      "domain_impacts": {
+        "nutrition": 28,
+        "viscera": 24,
+        "hormones": 18,
+        "disease": 16,
+        "skin": 14,
+        "neuroscience": 10,
+        "scalp": 6
+      },
+      "interventions": [
+        {
+          "id": "iv_fiber_scfa",
+          "title": "水溶性食物繊維の段階的増量と未加工食品への置換",
+          "domain": "nutrition",
+          "evidence_tier": "Tier A",
+          "base_priority": 92,
+          "summary": "豆・海藻・野菜・全粒穀物・魚へ主軸を戻し、酪酸産生と腸管粘膜バリア・満腹シグナルの正常化を後押しする。",
+          "topic_id": "nut_02"
+        },
+        {
+          "id": "iv_chrono_meal",
+          "title": "朝食でのタンパク質＋複合糖質と夕食の前倒し",
+          "domain": "nutrition",
+          "evidence_tier": "Tier A",
+          "base_priority": 84,
+          "summary": "末梢時計の同調と食後血糖スパイク緩和のため、日中寄りの配分・食べる順序・食後の軽い歩行を組み合わせる。",
+          "topic_id": "nut_01"
+        }
+      ]
+    },
+    {
+      "id": "uv_exposure",
+      "label": "紫外線曝露",
+      "short_desc": "窓際UVA・無防御屋外活動・再塗布なし",
+      "axis_tags": ["photoaging_oxidation_glycation", "barrier_disruption_repair"],
+      "domain_impacts": {
+        "skin": 28,
+        "skincare": 24,
+        "scalp": 16,
+        "disease": 12
+      },
+      "interventions": [
+        {
+          "id": "iv_broad_uv",
+          "title": "広域日焼け止めの適量塗布＋物理遮光の併用",
+          "domain": "skincare",
+          "evidence_tier": "Tier A",
+          "base_priority": 95,
+          "summary": "SPF30+/PA+++以上（屋外はSPF50+/PA++++）を十分な量・塗り直し前提で使い、帽子・日陰・サングラスを重ねる。",
+          "topic_id": "skc_01"
+        },
+        {
+          "id": "iv_scalp_uv",
+          "title": "分け目・頭頂部の帽子/日傘UV防御と皮膚がん早期観察",
+          "domain": "scalp",
+          "evidence_tier": "Tier B",
+          "base_priority": 74,
+          "summary": "毛包周囲の酸化ストレスや光線角化リスクを減らすため、屋外時は頭部も遮光し、変化するホクロ・角化斑は皮膚科へ。",
+          "topic_id": "scp_04"
+        }
+      ]
+    },
+    {
+      "id": "chronic_stress",
+      "label": "慢性ストレス",
+      "short_desc": "長時間負荷・交感神経緊張・回復余白不足",
+      "axis_tags": ["gut_brain_skin_hormone", "chronic_inflammation", "barrier_disruption_repair"],
+      "domain_impacts": {
+        "neuroscience": 24,
+        "hormones": 24,
+        "disease": 12,
+        "viscera": 12,
+        "skin": 12,
+        "scalp": 14
+      },
+      "interventions": [
+        {
+          "id": "iv_stress_buffer",
+          "title": "呼気重視の自律神経調整＋睡眠防衛・課題分割",
+          "domain": "neuroscience",
+          "evidence_tier": "Tier A",
+          "base_priority": 86,
+          "summary": "扁桃体過活動を鎮める休養と身体的アプローチを優先し、2週間以上続く不眠や気分の落ち込みは早めに専門相談へ。",
+          "topic_id": "neu_04"
+        },
+        {
+          "id": "iv_hpa_skin",
+          "title": "HPA軸負荷期の引き算バリア保湿と炎症悪化予防",
+          "domain": "hormones",
+          "evidence_tier": "Tier A",
+          "base_priority": 78,
+          "summary": "ストレス期は攻めの高濃度スキンケアや無理な減量を控え、脂質合成低下を補う穏やかなケアと規則睡眠を優先する。",
+          "topic_id": "hor_02"
+        }
+      ]
+    },
+    {
+      "id": "over_cleansing",
+      "label": "過度な脱脂洗浄",
+      "short_desc": "熱い湯・強力界面活性剤・摩擦・高頻度ピーリング",
+      "axis_tags": ["barrier_disruption_repair", "chronic_inflammation"],
+      "domain_impacts": {
+        "skin": 24,
+        "skincare": 28,
+        "scalp": 20
+      },
+      "interventions": [
+        {
+          "id": "iv_mild_barrier",
+          "title": "ぬるま湯・マイルド洗浄＋3役割保湿への切り替え",
+          "domain": "skincare",
+          "evidence_tier": "Tier A",
+          "base_priority": 90,
+          "summary": "強い摩擦やスクラブを停止し、低刺激洗浄後にヒューメクタント・セラミド・閉塞剤を組み合わせてTEWLを抑える。",
+          "topic_id": "skc_05"
+        },
+        {
+          "id": "iv_scalp_gentle",
+          "title": "頭皮のやさしい洗髪・乾燥とフケ原因の鑑別",
+          "domain": "scalp",
+          "evidence_tier": "Tier A",
+          "base_priority": 76,
+          "summary": "強い叩打や脱脂洗髪をやめて指の腹で洗い、赤みや湿ったフケが続くなら脂漏性皮膚炎などを皮膚科で確認する。",
+          "topic_id": "scp_03"
+        }
+      ]
+    },
+    {
+      "id": "unapproved_myth_care",
+      "label": "未承認・俗説ケア依存",
+      "short_desc": "無承認点滴・デトックス商法・DIY美容への偏重",
+      "axis_tags": ["barrier_disruption_repair", "chronic_inflammation"],
+      "domain_impacts": {
+        "regenerative": 38,
+        "disease": 18,
+        "skincare": 16,
+        "viscera": 10,
+        "scalp": 12
+      },
+      "interventions": [
+        {
+          "id": "iv_reg_safety",
+          "title": "未承認エクソソーム・自由診療の薬事承認＆法制度チェック",
+          "domain": "regenerative",
+          "evidence_tier": "Tier A",
+          "base_priority": 96,
+          "summary": "FDA警告と国内の再生医療等安全性確保法を踏まえ、「届出済み＝有効性保証」と誤認せず標準治療を優先検討する。",
+          "topic_id": "reg_05"
+        },
+        {
+          "id": "iv_evidence_swap",
+          "title": "根拠不明商法からTier A基礎ケア（UV・保湿・標準受診）へ再配分",
+          "domain": "skincare",
+          "evidence_tier": "Tier A",
+          "base_priority": 87,
+          "summary": "幹細胞コスメやデトックスシートへの支出を止め、実在のデータが厚い紫外線防御・保湿・AGA/疾患標準治療へ切り替える。",
+          "topic_id": "reg_06"
+        }
+      ]
+    },
+    {
+      "id": "sedentary_low_daylight",
+      "label": "運動不足・日中光欠如",
+      "short_desc": "長時間座位・有酸素/筋トレ不足・屋外光ほぼゼロ",
+      "axis_tags": ["circadian_sleep", "chronic_inflammation", "photoaging_oxidation_glycation"],
+      "domain_impacts": {
+        "viscera": 16,
+        "disease": 18,
+        "neuroscience": 16,
+        "hormones": 14,
+        "nutrition": 8
+      },
+      "interventions": [
+        {
+          "id": "iv_move_bdnf",
+          "title": "有酸素運動＋レジスタンス運動と食後10分歩行の定着",
+          "domain": "neuroscience",
+          "evidence_tier": "Tier A",
+          "base_priority": 89,
+          "summary": "インスリン感受性・肝脂肪・血管内皮・BDNF/認知予備能を同時底上げする最も費用対効果の高い横断介入。",
+          "topic_id": "neu_02"
+        },
+        {
+          "id": "iv_domino_check",
+          "title": "健診数値（血圧・HbA1c・LDL・肝腎）による早期チェック",
+          "domain": "disease",
+          "evidence_tier": "Tier A",
+          "base_priority": 80,
+          "summary": "自覚症状が出にくい生活習慣病ドミノを上流で把握し、必要なタイミングで標準医療と運動療法を連携させる。",
+          "topic_id": "dis_02"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "id": "desk_worker",
+      "label": "現代デスクワーカー",
+      "description": "慢性睡眠不足・高糖質超加工食・慢性ストレス・運動不足/日光欠如が重なった典型負荷モデル",
+      "active_constraints": ["sleep_deprivation", "high_glycemic_upf", "chronic_stress", "sedentary_low_daylight"]
+    },
+    {
+      "id": "bad_care_uv",
+      "label": "誤ケア＋紫外線",
+      "description": "紫外線無防御・過度な脱脂洗浄・未承認/俗説ケア依存が皮膚・頭皮・安全性を圧迫するモデル",
+      "active_constraints": ["uv_exposure", "over_cleansing", "unapproved_myth_care"]
+    },
+    {
+      "id": "multi_overload",
+      "label": "複合高負荷",
+      "description": "7つの生活制約がすべて同時に作動し、全身ホメオスタシス指数が大きく低下する極端シナリオ",
+      "active_constraints": [
+        "sleep_deprivation",
+        "high_glycemic_upf",
+        "uv_exposure",
+        "chronic_stress",
+        "over_cleansing",
+        "unapproved_myth_care",
+        "sedentary_low_daylight"
+      ]
+    },
+    {
+      "id": "reset",
+      "label": "負荷リセット",
+      "description": "すべての生活制約を解除したベースライン状態",
+      "active_constraints": []
+    }
+  ]
+}

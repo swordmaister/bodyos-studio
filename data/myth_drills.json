@@ -1,0 +1,218 @@
+[
+  {
+    "id": "md_01",
+    "domain": "nutrition",
+    "claim": "水溶性食物繊維は腸内細菌に発酵されて短鎖脂肪酸（酪酸等）を生み、腸管バリアや免疫調整に関わる。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "海藻・豆・大麦等の水溶性食物繊維は酪酸をはじめとする短鎖脂肪酸の基質となり、大腸上皮のエネルギー供給と制御性T細胞誘導を支える根拠が確立されています。",
+    "related_topic_id": "nut_02"
+  },
+  {
+    "id": "md_02",
+    "domain": "nutrition",
+    "claim": "3日間のジュースクレンズだけを行えば、肝臓や腎臓の代わりに体内の代謝老廃物を一掃できる。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "解毒排泄は肝臓・腎臓・腸が24時間担っており、液体断食で洗い流せる根拠はありません。むしろタンパク質不足や果糖過多・血糖変動のリスクが高まります。",
+    "related_topic_id": "nut_06"
+  },
+  {
+    "id": "md_03",
+    "domain": "nutrition",
+    "claim": "同じ総カロリーでも深夜に偏った食事は、概日リズムの脱同期や夜間の耐糖能低下を招きやすい。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "夜間はメラトニン上昇とともに耐糖能が下がりやすく、遅い食事は末梢時計をずらすため、日中寄りの配分が代謝上有利と時間栄養学で示されています。",
+    "related_topic_id": "nut_01"
+  },
+  {
+    "id": "md_04",
+    "domain": "viscera",
+    "claim": "夜に貼って朝に茶色く変色する足裏シートは、皮膚から重金属や内臓の毒素を吸い出した証拠である。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "変色の主因は足裏の汗（水分）とシート粉末成分の反応です。角層バリアを通って重金属が大量排出される経路は確認されておらず、誇大広告として警告事例もあります。",
+    "related_topic_id": "vis_06"
+  },
+  {
+    "id": "md_05",
+    "domain": "viscera",
+    "claim": "BMIが標準に近い東アジア人でも、肝臓に異所性脂肪がたまる非肥満型MASLD（脂肪性肝疾患）が起こり得る。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "皮下脂肪の貯蔵能の個人差により、見かけが細身でも脂肪肝・インスリン抵抗性が進行することがあるため、健診の肝酵素やエコー確認が重要です。",
+    "related_topic_id": "vis_03"
+  },
+  {
+    "id": "md_06",
+    "domain": "viscera",
+    "claim": "市販の海外製ハーブ系デトックスサプリを複数併用するほど肝臓の第I相・第II相解毒機能が高まる。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "無計画な高用量サプリやハーブの多重併用は、むしろ薬物性肝障害や薬剤相互作用の主要な原因となり得るため避けるべきです。",
+    "related_topic_id": "vis_01"
+  },
+  {
+    "id": "md_07",
+    "domain": "neuroscience",
+    "claim": "ヒトは普段脳の10%しか使っておらず、特別な周波数音源やサプリで残りの90%を一気に覚醒できる。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "fMRI・PET等の脳画像研究から脳全体が役割に応じて常時協調活動していることは確立されており、10%神話は代表的な神経神話です。",
+    "related_topic_id": "neu_06"
+  },
+  {
+    "id": "md_08",
+    "domain": "neuroscience",
+    "claim": "答えを見る前に自分で思い出す能動的想起と間隔反復・睡眠の組み合わせは長期記憶を強化しやすい。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "テスト効果（能動的想起）と間隔反復、学習後の睡眠による記憶固定化は、認知心理学・神経科学で極めて再現性の高い知見です。",
+    "related_topic_id": "neu_02"
+  },
+  {
+    "id": "md_09",
+    "domain": "neuroscience",
+    "claim": "会話や読書・日光まで全面禁止する極端なドーパミン断食は、脳内受容体をリセットする必須治療法である。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "ドーパミンは意欲・学習に不可欠な神経伝達物質であり、有益な日常活動まで禁じる流行法には医学的根拠がなく孤立や抑うつを強める懸念があります。",
+    "related_topic_id": "neu_03"
+  },
+  {
+    "id": "md_10",
+    "domain": "disease",
+    "claim": "重曹水やアルカリ性食品を多く摂って動脈血のpHをアルカリに書き換えれば、がん細胞を消滅させられる。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "血液pHは肺と腎臓により約7.35〜7.45へ厳密に保たれ食事では変えられません。重曹摂取は電解質異常やアルカローシスの危険を伴います。",
+    "related_topic_id": "dis_06"
+  },
+  {
+    "id": "md_11",
+    "domain": "disease",
+    "claim": "難聴・視力未矯正・高血圧・喫煙・運動不足・社会的孤立への対処は、認知症等の修正可能リスク低減に関わる。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "国際委員会の疫学整理でも、血管代謝管理と感覚器補正・社会的つながり・運動の複合的な積み重ねがリスク低減に寄与し得ると示されています。",
+    "related_topic_id": "dis_04"
+  },
+  {
+    "id": "md_12",
+    "domain": "disease",
+    "claim": "自己免疫疾患の方には、免疫を無差別に強く刺激する「免疫力アップ系」サプリを積極摂取させるべきである。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "自己免疫疾患は自己組織への誤作動炎症が問題であり、無差別な免疫刺激は病勢悪化の恐れがあります。標準的な専門治療によるバランス調整が必要です。",
+    "related_topic_id": "dis_03"
+  },
+  {
+    "id": "md_13",
+    "domain": "regenerative",
+    "claim": "米国FDAは未承認のエクソソーム製品投与による重篤な感染症や有害事象について公的に警告を出している。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "FDAは疾患治療・予防に承認されたエクソソーム製品は存在しないと明言し、細菌感染・敗血症・発熱反応等のリスクに注意喚起しています。",
+    "related_topic_id": "reg_05"
+  },
+  {
+    "id": "md_14",
+    "domain": "regenerative",
+    "claim": "市販のヒト幹細胞培養液コスメには生きた幹細胞が含まれ、国が真皮再生の治療効果を承認済みである。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "化粧品に生きた幹細胞は含まれず、薬機法上も角層までの保湿・整肌の範囲にとどまります。再生医療の薬事承認とは明確に別物です。",
+    "related_topic_id": "reg_06"
+  },
+  {
+    "id": "md_15",
+    "domain": "regenerative",
+    "claim": "日本の再生医療等安全性確保法で「提供計画が厚労省に受理された」ことは、保険薬と同様の有効性保証を意味する。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "計画の届出・受理は安全性手続き要件に沿う提出を意味するだけであり、厳格な治験を経た薬事承認（有効性・安全性の公的保証）とは異なります。",
+    "related_topic_id": "reg_05"
+  },
+  {
+    "id": "md_16",
+    "domain": "skin",
+    "claim": "UVAは通常の窓ガラスも一部透過して真皮に到達し、活性酸素とMMP活性化を通じて光老化を進め得る。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "赤み（日焼け）を起こしやすいUVBだけでなく、気づかずに窓越しに真皮を傷めるUVAも含めた広域防御（PA/Broad Spectrum）が光老化対策の核心です。",
+    "related_topic_id": "skn_03"
+  },
+  {
+    "id": "md_17",
+    "domain": "skin",
+    "claim": "塗ったコラーゲンや食べたコラーゲンは、分解されずそのまま顔の真皮コラーゲン線維として定着する。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "高分子コラーゲンは外用では角層表面の保湿膜となり、経口では消化でアミノ酸・小ペプチドへ分解吸収されるため、そのまま真皮へ組み込まれるわけではありません。",
+    "related_topic_id": "skn_06"
+  },
+  {
+    "id": "md_18",
+    "domain": "skincare",
+    "claim": "日焼け止めの表示SPF/PA値を得るには十分な塗布量（2 mg/cm²基準）と発汗・摩擦後の再塗布が重要である。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "日常の薄塗りでは表示値より実効防御力が大きく低下するため、SPF値の高低だけでなく適量塗布・2度塗り・塗り直しが最も効果に直結します。",
+    "related_topic_id": "skc_01"
+  },
+  {
+    "id": "md_19",
+    "domain": "skincare",
+    "claim": "天然・植物由来成分なら無条件に低刺激で安全であり、合成・精製成分はすべて肌バリアを破壊する。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "安全性は「天然か合成か」ではなく化学構造・純度・濃度で決まります。精油のアレルギー・光毒性がある一方、高精製ワセリンや合成セラミドは低刺激で安全実績が厚いです。",
+    "related_topic_id": "skc_06"
+  },
+  {
+    "id": "md_20",
+    "domain": "skincare",
+    "claim": "ナイアシンアミドは2〜5%程度の中低濃度でもセラミド合成促進や色素むらケア等の多面的な臨床データがある。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "超高濃度ほど良いわけではなく、2〜5%は刺激を抑えながらバリア機能維持・抗炎症・メラノソーム転送抑制に継続しやすい濃度帯として検証されています。",
+    "related_topic_id": "skc_03"
+  },
+  {
+    "id": "md_21",
+    "domain": "scalp",
+    "claim": "強力な脱脂洗浄で皮脂を落とし切り頭皮を毎日ブラシで叩けば、AGAによる薄毛進行を止められる。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "AGAの主因は遺伝素因とDHTによる毛包ミニチュア化であり、過度な脱脂や叩打はバリア障害・炎症・毛幹損傷を招くだけで進行を止めません。",
+    "related_topic_id": "scp_06"
+  },
+  {
+    "id": "md_22",
+    "domain": "scalp",
+    "claim": "AGA治療薬（フィナステリド・デュタステリド）は妊婦・妊娠可能女性には禁忌であり、皮膚科での鑑別と管理が必須である。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "5α還元酵素阻害薬は男性胎児への影響懸念等から女性・妊婦に原則禁忌（破損錠の経皮吸収にも注意）とされ、ガイドライン上も男女で推奨治療が異なります。",
+    "related_topic_id": "scp_02"
+  },
+  {
+    "id": "md_23",
+    "domain": "hormones",
+    "claim": "健常な概日リズムでは、朝の光と覚醒に伴いコルチゾールが上昇し、夜間の暗さでメラトニン分泌が高まる。",
+    "is_valid": true,
+    "evidence_tier": "Tier A",
+    "explanation": "朝のコルチゾール覚醒反応（CAR）と夜間のメラトニン上昇のコントラストが日中の覚醒・代謝と夜の深睡眠を支えます。",
+    "related_topic_id": "hor_01"
+  },
+  {
+    "id": "md_24",
+    "domain": "hormones",
+    "claim": "「副腎疲労」は内分泌学会の正式診断名であり、市販の副腎抽出物サプリを自己判断で飲み続けるのが標準治療である。",
+    "is_valid": false,
+    "evidence_tier": "Myth",
+    "explanation": "米国内分泌学会は「副腎疲労」を医学的診断名として認めておらず、未表示ホルモン混入リスクや、貧血・甲状腺・睡眠時無呼吸等の見逃しにつながる危険性を警告しています。",
+    "related_topic_id": "hor_06"
+  }
+]

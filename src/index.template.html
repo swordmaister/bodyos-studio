@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BodyOS Studio — インタラクティブ人体科学・セルフケア学習アプリ</title>
+  <meta name="description" content="栄養学・内臓・脳科学・病気・再生医療・皮膚・スキンケア・頭皮ケア・ホルモンの9領域を因果ネットワークで統合学習できる完全オフライン対応のWeb学習アプリ。" />
+  <style>
+/*__INLINE_CSS__*/
+  </style>
+</head>
+<body>
+  <div id="disclaimer-bar" role="region" aria-label="医療免責事項">
+    <span class="disclaimer-icon" aria-hidden="true">!</span>
+    <p class="disclaimer-text">
+      <strong>教育目的・免責表示：</strong>BodyOS Studio は人体科学とセルフケアの基礎学習を目的とした教材であり、医療診断・治療・処方の代替ではありません。症状が続く場合や治療判断は必ず医療機関・専門医へご相談ください。
+    </p>
+  </div>
+
+  <header id="app-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <circle cx="16" cy="16" r="13" stroke="currentColor" stroke-width="2" opacity="0.45"></circle>
+            <circle cx="16" cy="10" r="3" fill="currentColor"></circle>
+            <circle cx="9.5" cy="20.5" r="2.7" fill="currentColor" opacity="0.85"></circle>
+            <circle cx="22.5" cy="20.5" r="2.7" fill="currentColor" opacity="0.85"></circle>
+            <path d="M16 12.8L10.8 18.2M16 12.8L21.2 18.2M12.2 20.5H19.8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"></path>
+          </svg>
+        </div>
+        <div class="brand-copy">
+          <h1>BodyOS Studio</h1>
+          <p class="brand-subtitle">9領域統合・因果学習＆エビデンス検証スタジオ</p>
+        </div>
+      </div>
+
+      <div class="header-stats" aria-label="学習進捗サマリー">
+        <div class="stat-item">
+          <span class="stat-label">解放数</span>
+          <strong id="stat-unlocked" class="stat-value tabular">0 / 54</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">定着率</span>
+          <strong id="stat-retention" class="stat-value tabular">0%</strong>
+        </div>
+        <div class="stat-item">
+          <span class="stat-label">最高連勝</span>
+          <strong id="stat-best-streak" class="stat-value tabular">0</strong>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" id="btn-export-log" class="btn btn-secondary btn-sm">ログ出力</button>
+        <button type="button" id="btn-import-log" class="btn btn-secondary btn-sm">ログ読込</button>
+        <input type="file" id="file-import-log" accept=".json,application/json" hidden />
+        <button type="button" id="btn-open-reset-modal" class="btn btn-danger-ghost btn-sm">リセット</button>
+      </div>
+    </div>
+  </header>
+
+  <nav id="mode-tabs" role="tablist" aria-label="学習モード切替">
+    <div class="tabs-inner">
+      <button type="button" id="tab-btn-learn" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="panel-learn" data-mode="learn">
+        <span class="tab-index">01</span>
+        <span class="tab-label">予測ファースト学習</span>
+      </button>
+      <button type="button" id="tab-btn-sim" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-sim" data-mode="sim">
+        <span class="tab-index">02</span>
+        <span class="tab-label">因果マップ＆制約シミュレーター</span>
+      </button>
+      <button type="button" id="tab-btn-srs" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-srs" data-mode="srs">
+        <span class="tab-index">03</span>
+        <span class="tab-label">間隔反復クイズ</span>
+        <span id="tab-srs-badge" class="tab-badge tabular">0</span>
+      </button>
+      <button type="button" id="tab-btn-myth" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-myth" data-mode="myth">
+        <span class="tab-index">04</span>
+        <span class="tab-label">俗説クラッシャー</span>
+      </button>
+    </div>
+  </nav>
+
+  <main id="app-main">
+    <!-- Mode 1: Predict-first Learning -->
+    <section id="panel-learn" class="mode-panel is-active" role="tabpanel" aria-labelledby="tab-btn-learn">
+      <div class="learn-toolbar">
+        <div class="toolbar-row">
+          <div class="filter-group">
+            <label for="filter-domain" class="sr-only">領域フィルタ</label>
+            <select id="filter-domain" class="input-control">
+              <option value="all">すべての領域（9）</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-axis" class="sr-only">横断軸フィルタ</label>
+            <select id="filter-axis" class="input-control">
+              <option value="all">すべての横断軸（5）</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label for="filter-tier" class="sr-only">エビデンス階層フィルタ</label>
+            <select id="filter-tier" class="input-control">
+              <option value="all">すべての階層 / 状態</option>
+              <option value="Tier A">Tier A（強固な根拠）</option>
+              <option value="Tier B">Tier B（臨床/観察研究）</option>
+              <option value="Tier C">Tier C（前臨床/仮説）</option>
+              <option value="Myth">Myth（俗説検証）</option>
+              <option value="needs_primary_check">要一次情報確認</option>
+            </select>
+          </div>
+          <div class="filter-group search-group">
+            <label for="input-search" class="sr-only">キーワード検索</label>
+            <input type="search" id="input-search" class="input-control" placeholder="キーワード検索（例：セラミド、睡眠、DHT）" />
+          </div>
+        </div>
+        <div class="toolbar-meta">
+          <span id="learn-count-label" class="meta-text tabular">表示中: 54 件</span>
+          <label class="toggle-inline" for="toggle-skip-prediction">
+            <input type="checkbox" id="toggle-skip-prediction" />
+            <span>予測クイズをスキップして解説を表示</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="learn-layout">
+        <aside class="topic-list-pane" aria-label="トピック一覧">
+          <div class="pane-header-mobile">
+            <span class="pane-title">トピック一覧</span>
+            <button type="button" id="btn-clear-filters" class="btn-link">条件クリア</button>
+          </div>
+          <ul id="topic-list" class="topic-list" role="listbox" aria-label="学習トピック"></ul>
+          <p id="topic-list-empty" class="empty-state" hidden>条件に一致するトピックが見つかりません。フィルタを緩和してください。</p>
+        </aside>
+
+        <article id="topic-detail-pane" class="topic-detail-pane" aria-live="polite">
+          <div class="detail-topbar">
+            <button type="button" id="btn-history-back" class="btn btn-secondary btn-sm" hidden>← 前のトピックへ戻る</button>
+            <button type="button" id="btn-detail-to-list" class="btn btn-secondary btn-sm mobile-only">一覧へ</button>
+            <span id="detail-status-chip" class="status-chip">未解放</span>
+          </div>
+          <div id="topic-detail-content"></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- Mode 2: Causal Map & Constraint Simulator -->
+    <section id="panel-sim" class="mode-panel" role="tabpanel" aria-labelledby="tab-btn-sim" hidden>
+      <div class="sim-header">
+        <div>
+          <h2>因果マップ＆生活制約シミュレーター</h2>
+          <p class="section-desc">生活制約をON/OFFすると、9領域間の因果エッジ伝播・負荷スコア（0〜100）・全身ホメオスタシス指数・根拠ベース介入Top 3がリアルタイムに再計算されます。</p>
+        </div>
+        <div class="homeostasis-readout" aria-live="polite">
+          <span class="readout-label">全身ホメオスタシス指数</span>
+          <div class="readout-value-row">
+            <strong id="sim-homeostasis-score" class="readout-score tabular">87</strong>
+            <span class="readout-unit">/ 100</span>
+            <span id="sim-homeostasis-band" class="band-chip band-good">安定域</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div id="sim-homeostasis-bar" class="progress-fill" style="width: 87%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="sim-preset-row" aria-label="プリセットシナリオ">
+        <span class="row-label">シナリオ：</span>
+        <div id="sim-presets" class="preset-buttons"></div>
+      </div>
+
+      <div class="sim-layout">
+        <div class="sim-map-card">
+          <div class="map-toolbar">
+            <span class="map-hint">ノードをクリックすると該当領域の学習モードへジャンプ</span>
+            <div class="axis-filter-wrap">
+              <label for="sim-axis-select" class="sr-only">因果軸ハイライト</label>
+              <select id="sim-axis-select" class="input-control input-sm">
+                <option value="all">すべての横断軸を表示</option>
+              </select>
+            </div>
+          </div>
+          <div class="svg-wrap">
+            <svg id="causal-svg" viewBox="0 0 880 540" role="img" aria-label="9領域の因果ネットワーク図"></svg>
+          </div>
+          <div class="map-legend">
+            <span><i class="legend-dot dot-low"></i>負荷 低（0〜34）</span>
+            <span><i class="legend-dot dot-mid"></i>負荷 中（35〜59）</span>
+            <span><i class="legend-dot dot-high"></i>負荷 高（60〜100）</span>
+            <span><i class="legend-line"></i>活性化した因果伝播</span>
+          </div>
+        </div>
+
+        <aside class="sim-controls-col">
+          <div class="control-block">
+            <h3 class="block-title">生活制約トグル（7項目）</h3>
+            <div id="sim-constraints-list" class="constraints-list"></div>
+          </div>
+
+          <div class="control-block">
+            <h3 class="block-title">最優先の根拠ベース介入 Top 3</h3>
+            <p id="sim-interventions-subtitle" class="block-sub">現在の制約パターンに対する優先アクション</p>
+            <ol id="sim-top-interventions" class="intervention-list"></ol>
+          </div>
+
+          <div class="control-block">
+            <h3 class="block-title">9領域 負荷スコア一覧</h3>
+            <div id="sim-domain-scores" class="domain-scores-grid"></div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Mode 3: Spaced Repetition Quiz (SM-2) -->
+    <section id="panel-srs" class="mode-panel" role="tabpanel" aria-labelledby="tab-btn-srs" hidden>
+      <div class="srs-header">
+        <div>
+          <h2>間隔反復クイズ（SM-2簡易版）</h2>
+          <p class="section-desc">解答後の「知識ギャップ / 俗説トラップ」診断と3段階の手応え評価に基づき、次回出題間隔を自動計算して保存します。</p>
+        </div>
+        <div class="srs-kpi-row">
+          <div class="kpi-box">
+            <span class="kpi-label">復習待ち</span>
+            <strong id="srs-due-count" class="kpi-value tabular">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">正答率</span>
+            <strong id="srs-accuracy" class="kpi-value tabular">0%</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">習得済み</span>
+            <strong id="srs-mastered-count" class="kpi-value tabular">0 / 54</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="srs-stage">
+        <div class="srs-filter-bar">
+          <label for="srs-domain-filter" class="sr-only">出題領域フィルタ</label>
+          <select id="srs-domain-filter" class="input-control input-sm">
+            <option value="all">全9領域から出題</option>
+          </select>
+          <button type="button" id="btn-srs-practice-ahead" class="btn btn-secondary btn-sm">前倒し復習モード</button>
+        </div>
+
+        <div id="srs-card-container" class="quiz-card"></div>
+      </div>
+    </section>
+
+    <!-- Mode 4: Myth Crusher Rapid Drill -->
+    <section id="panel-myth" class="mode-panel" role="tabpanel" aria-labelledby="tab-btn-myth" hidden>
+      <div class="myth-header">
+        <div>
+          <h2>俗説クラッシャー（速攻二択ドリル）</h2>
+          <p class="section-desc">美容・健康・再生医療・頭皮ケアに流布する主張を「根拠あり（Tier A/B）」か「俗説・未承認（Myth）」かで判定し、反射神経を鍛えます。</p>
+        </div>
+        <div class="srs-kpi-row">
+          <div class="kpi-box">
+            <span class="kpi-label">現在スコア</span>
+            <strong id="myth-score" class="kpi-value tabular">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">連続正解</span>
+            <strong id="myth-streak" class="kpi-value tabular">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">最高記録</span>
+            <strong id="myth-best-streak" class="kpi-value tabular">0</strong>
+          </div>
+          <div class="kpi-box">
+            <span class="kpi-label">進捗</span>
+            <strong id="myth-progress" class="kpi-value tabular">1 / 24</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="myth-stage">
+        <div id="myth-card-container" class="quiz-card myth-card"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="app-footer">
+    <p>BodyOS Studio — 外部API・サーバー不要の単一HTML学習アプリ（学習ログはお使いのブラウザ内 <code>localStorage</code> にのみ保存されます）。</p>
+  </footer>
+
+  <!-- In-app confirmation modal (never uses alert/confirm/prompt) -->
+  <div id="app-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-dialog">
+      <h3 id="modal-title" class="modal-title">学習ログをリセットしますか？</h3>
+      <p id="modal-body" class="modal-body">解放済みトピック、予測履歴、間隔反復（SM-2）スケジュール、俗説クラッシャー最高記録がすべて初期化されます。必要な場合は先に「ログ出力」でバックアップしてください。</p>
+      <div class="modal-actions">
+        <button type="button" id="btn-modal-cancel" class="btn btn-secondary">キャンセル</button>
+        <button type="button" id="btn-modal-confirm" class="btn btn-danger">リセットを実行</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notification container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script>
+window.__BODYOS_DATA__ = /*__INLINE_DATA__*/;
+  </script>
+  <script>
+/*__INLINE_JS__*/
+  </script>
+</body>
+</html>
